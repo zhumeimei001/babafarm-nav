@@ -1,0 +1,795 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-page-node-id="xdKReAjXXXJC4iB9MywgNN">
+<head data-page-node-id="DGkzYFm7Ai5Ho4Qe4RKFAT">
+<script>if(location.hash!=="#/admin"){location.replace(location.pathname+location.search+"#/admin");}</script>
+<script>
+(function(){
+  if (!window.globalThis) window.globalThis = window;
+  var SC = 'H7BVXMXJRP';
+  function fix(u){
+    if (typeof u !== 'string' || !u) return u;
+    if (/^(https?:|\/\/|data:|blob:|javascript:|#)/i.test(u)) return u;
+    if (u.indexOf('sharecode=') >= 0 || u.indexOf('/.cloud/') === 0) return u;
+    return u + (u.indexOf('?') >= 0 ? '&' : '?') + 'sharecode=' + SC;
+  }
+  window.__wbFixUrl = fix;
+  try {
+    var d = Object.getOwnPropertyDescriptor(HTMLImageElement.prototype, 'src');
+    if (d && d.set && d.configurable) {
+      Object.defineProperty(HTMLImageElement.prototype, 'src', {
+        configurable: true,
+        get: function(){ return d.get.call(this); },
+        set: function(v){ return d.set.call(this, fix(v)); }
+      });
+    }
+  } catch (e) {}
+  try {
+    document.documentElement.style.setProperty('--bg-image', 'url("assets/background.jpg?sharecode=' + SC + '")');
+    var sp = CSSStyleDeclaration.prototype.setProperty;
+    CSSStyleDeclaration.prototype.setProperty = function(k, v, p){
+      if (k === '--bg-image' && typeof v === 'string') {
+        v = v.replace(/url\(\s*(["']?)([^"')]+)\1\s*\)/gi, function(all, q, u){
+          return 'url(' + q + fix(u) + q + ')';
+        });
+      }
+      return sp.call(this, k, v, p);
+    };
+  } catch (e) {}
+})();
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+<meta charset="UTF-8" data-page-node-id="AYEP4Q3kkjfH5wsDurcDa1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" data-page-node-id="mW7wVrL7xCaKtFMsaNU2vZ">
+<meta name="theme-color" content="#4caf50" data-page-node-id="k2Iyc3fvJFHuHz0otnsIsN">
+<meta name="app-build" content="20261231-0057">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>导航站 · 后台管理</title>
+<meta property="og:title" content="芭芭农场入口导航">
+<meta name="description" content="芭芭农场入口导航">
+<script>
+/* 启动守护：版本更新自动刷新 / 资源失败兜底 / 加载超时提示（不依赖任何外部脚本） */
+(function () {
+  var V = '20261231-0057';
+  window.__NAV_VERSION = V;
+  var RELOAD_KEY = '__nav_force_reload_at';
+  var memLastForce = 0;
+
+  function bustUrl() {
+    try {
+      var u = new URL(location.href);
+      u.searchParams.set('_fv', String(Date.now()));
+      return u.toString();
+    } catch (e) {
+      var sep = location.search ? '&' : '?';
+      return location.pathname + location.search + sep + '_fv=' + Date.now() + location.hash;
+    }
+  }
+  window.__navBustUrl = bustUrl;
+  window.__navForceReload = function () {
+    // 刷新防循环不能只依赖 sessionStorage：隐私模式 / 部分手机 WebView 会禁用存储，
+    // 导致防抖标记写不进去而无限 reload。URL 里的 _fv 标记跨页面加载仍有效。
+    if (/[?&]_fv=/.test(location.search)) return false;
+    if (Date.now() - memLastForce < 8000) return false;
+    try {
+      var last = Number(sessionStorage.getItem(RELOAD_KEY) || 0);
+      if (Date.now() - last < 8000) return false;   // 8 秒内不重复刷新，避免死循环
+      sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
+    } catch (e) {}
+    memLastForce = Date.now();
+    location.replace(bustUrl());
+    return true;
+  };
+
+  function showFallback(reason) {
+    if (window.__navReady || document.getElementById('bootFallback')) return;
+    function build() {
+      if (window.__navReady || document.getElementById('bootFallback')) return;
+      var d = document.createElement('div');
+      d.id = 'bootFallback';
+      d.innerHTML =
+        '<div class="boot-fallback-card">' +
+          '<div class="boot-fallback-icon">🌱</div>' +
+          '<h3>页面加载遇到问题</h3>' +
+          '<p>可能是网络波动，或浏览器缓存了旧版本页面。</p>' +
+          '<p class="boot-fallback-reason">' + (reason || '') + '</p>' +
+          '<button type="button" class="boot-fallback-btn" id="bootRetryBtn">重新加载最新版本</button>' +
+          '<p class="boot-fallback-tip">如仍无法打开，请确认链接完整（需带 ?sharecode=…），或换用手机浏览器 / 清除缓存后重试。</p>' +
+        '</div>';
+      document.body.appendChild(d);
+      document.getElementById('bootRetryBtn').addEventListener('click', function () {
+        try { sessionStorage.removeItem(RELOAD_KEY); } catch (e) {}
+        location.replace(bustUrl());
+      });
+    }
+    if (document.body) build();
+    else document.addEventListener('DOMContentLoaded', build);
+  }
+  window.__navShowFallback = showFallback;
+
+  // 仅本地关键资源（同源脚本/样式）加载失败时提示；外部 CDN 统计/埋点脚本失败不影响页面，忽略
+  window.addEventListener('error', function (ev) {
+    var t = ev.target;
+    if (!t || (t.tagName !== 'SCRIPT' && t.tagName !== 'LINK')) return;
+    var src = t.getAttribute('src') || t.getAttribute('href') || '';
+    if (!src) return;
+    if (/^https?:\/\//i.test(src) || /^\/\//.test(src)) return; // 外部资源不影响核心功能
+    showFallback('资源加载失败：' + src);
+  }, true);
+
+  // 加载超时守护（20 秒内未完成启动才提示，网络慢时减少误报）
+  setTimeout(function () { if (!window.__navReady) showFallback('加载超时，请重试'); }, 20000);
+
+  // 版本巡检：仅当出现"更高"版本时刷新一次，且同一版本只刷新一次，避免误判导致循环刷新
+  var SEEN_KEY = '__nav_seen_version';
+  function newer(a, b) {
+    var pa = String(a).split(/[-.]/), pb = String(b).split(/[-.]/);
+    for (var i = 0; i < Math.max(pa.length, pb.length); i++) {
+      var x = parseInt(pa[i] || '0', 10) || 0, y = parseInt(pb[i] || '0', 10) || 0;
+      if (x > y) return true;
+      if (x < y) return false;
+    }
+    return false;
+  }
+  function checkVersion() {
+    if (!window.fetch) return;
+    // 发布网关对子资源要求 sharecode（部分手机浏览器不收 __wb_rsc cookie）
+    var m = location.search.match(/[?&]sharecode=([^&]+)/);
+    var sc = m ? '&sharecode=' + encodeURIComponent(m[1]) : '';
+    fetch('version.json?t=' + Date.now() + sc, { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j || !j.version) return;
+        var seen = '';
+        try { seen = sessionStorage.getItem(SEEN_KEY) || ''; } catch (e) {}
+        if (newer(j.version, V) && seen !== j.version) {
+          try { sessionStorage.setItem(SEEN_KEY, j.version); } catch (e) {}
+          window.__navForceReload();
+        }
+      })
+      .catch(function () {});
+  }
+  window.addEventListener('load', function () { setTimeout(checkVersion, 2500); });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) checkVersion(); });
+  setInterval(checkVersion, 60000);
+})();
+</script>
+<script>
+/* 2.0 旧浏览器诊断：避免 SDK 解析失败时只显示模糊的“云服务未连接” */
+(function(){
+  var syntaxOk = true;
+  try {
+    new Function('return 1');
+    new Function('return class A{async f(){return await 1}}');
+  } catch (e) {
+    try { new Function('return 1'); syntaxOk = false; } catch (e2) {}
+  }
+  var supported = !!(window.Promise && window.fetch && window.Headers && window.URL && window.Map && window.Set && window.Symbol && window.FileReader && syntaxOk);
+  window.__ggBrowserCompat = supported;
+  if (!supported) {
+    window.addEventListener('DOMContentLoaded', function(){
+      var msg=document.createElement('div');
+      msg.style.cssText='position:relative;z-index:99999;padding:10px 14px;background:#fff1d6;color:#79520b;font-size:13px;line-height:1.6;text-align:center';
+      msg.textContent='当前手机浏览器内核过旧，无法连接云服务。请换用最新版系统浏览器、Chrome、Safari 或夸克打开；页面仍会尝试显示本地缓存。';
+      document.body.insertBefore(msg,document.body.firstChild);
+    });
+  }
+})();
+</script>
+<link rel="stylesheet" href="style.css?v=20261231-0057&sharecode=H7BVXMXJRP" data-page-node-id="Yyvvkozldzy4ryrlN7tEFv">
+</head>
+<body data-page-node-id="BYzSKk5hmWk9f4CN2WoV6j">
+
+<!-- ========== 登录层 ========== -->
+<div class="auth-overlay" id="authOverlay" data-page-node-id="uboJrk9ARosSVggIwIieiY">
+  <div class="auth-card" data-page-node-id="Uvayj6GiUrVAK4SwomiaVs">
+    <div class="auth-brand" data-page-node-id="1GSbMJ3aoxEereRUPgkgZ0">
+      <span class="auth-brand-icon" data-page-node-id="5VL9kFwUcgAnL4wEAjYlkK">🍃</span>
+      <h1 data-page-node-id="a4XNSCxcB2HufCbFX847x5">芭芭农场</h1>
+      <p data-page-node-id="r2OmVovrY0CfV0vxRZMqAF">管理员后台验证 · 登录后所有修改自动保存在当前浏览器</p>
+    </div>
+    <div class="auth-error" id="authError" hidden data-page-node-id="0cNq0eMvrWRzzeET3VdaBm"></div>
+
+    <form class="auth-form" id="loginForm" data-page-node-id="qdhADIkOAZkYfaUo1R1IVh">
+      <label data-page-node-id="5sy1KWKXcCuGEWsXyKSeTV">账号</label>
+      <input type="text" id="loginNickname" autocomplete="username" placeholder="请输入账号" maxlength="20" data-page-node-id="LvzwDJPjc0WLAm39geDTSJ">
+      <label data-page-node-id="rhHHDlBnxY645PwvUd3Jvc">密码</label>
+      <input type="password" id="loginPassword" autocomplete="current-password" placeholder="请输入密码" data-page-node-id="xk7THexvbpIAceYNZlp69m">
+      <button class="btn btn-primary btn-block" type="submit" id="loginSubmit" data-page-node-id="aoACAgC5DkIy4vj9jTh1tk">登录</button>
+    </form>
+
+    <div class="auth-loading" id="authLoading" hidden data-page-node-id="m3v8lZiuBMURlDOgriuoCE">正在连接云服务…</div>
+  </div>
+</div>
+
+<!-- 背景层 -->
+<div class="bg-layer" id="bgLayer" data-page-node-id="wROXmHf2pduJSHjfCLcoWo">
+  <div class="bg-media" id="bgMedia" data-page-node-id="bEHbi1LpNfKbfYn3kGCTTV"></div>
+  <div class="bg-tint" id="bgTint" data-page-node-id="WCxYA2O080CHuPmqG3Sh2L"></div>
+</div>
+
+<!-- 顶部装饰 -->
+<div class="top-decor" aria-hidden="true" data-page-node-id="hD6jt1DlczAQLAHIku5def">
+  <span class="leaf leaf-1" data-page-node-id="lGK0gPfOkmDwRlJ69dsbZo">🍃</span>
+  <span class="leaf leaf-2" data-page-node-id="bLElPFYLKAkIWfAgvSAayo">🍂</span>
+  <span class="fruit fruit-1" data-page-node-id="ozQTOQeWxe69u2SkHu3cmQ">🍋</span>
+  <span class="fruit fruit-2" data-page-node-id="sZeMglpVE6qCOHF78hzsCo">🍊</span>
+  <span class="fruit fruit-3" data-page-node-id="sGB9TvBlq0BlU83uRXRj1S">🍉</span>
+</div>
+
+<!-- ========== 主界面 ========== -->
+<main class="app" id="homeView" data-page-node-id="IwIGHUmBvTSITjtHEia6Sq">
+  <header class="hero" id="hero" data-page-node-id="h1fsxYqjzLtjiPupRAcsDu">
+    <div class="awning" aria-hidden="true" data-page-node-id="4qCe6E9CsR5bEQdyffVPtt"></div>
+    <div class="signboard" id="signboard" data-page-node-id="E98D6Pc3DEBVuTmuNk9lcw">
+      <div class="sign-logo-wrap" id="signLogoWrap" hidden data-page-node-id="qKxQvtN53HhInOiEwTIYgP">
+        <img id="signLogo" alt="店铺 Logo" data-page-node-id="Ph9wIfgcF0zTvkJtCd3aeI">
+      </div>
+      <h1 class="sign-title" id="signTitle" data-page-node-id="cbphFT6pGLIee5sr2tQGL7">芭芭农场</h1>
+      <p class="sign-subtitle" id="signSubtitle" data-page-node-id="kST0dw3HsVvlfBZl18MW4g">新鲜水果 · 每日直达</p>
+      <span class="sign-bolt sign-bolt-left" aria-hidden="true" data-page-node-id="to2FqNnmA4B4rUaj2WnadS"></span>
+      <span class="sign-bolt sign-bolt-right" aria-hidden="true" data-page-node-id="qolTK89e8gtdyLsVfeVny9"></span>
+    </div>
+  </header>
+
+  <div id="announcementBars" class="announcement-bars" aria-live="polite"></div>
+  <div id="sectionsContainer" data-page-node-id="aYBGYWzPsmPzKcnviuh0Eo">
+    <section class="nav-section command-section" id="commandPanel" data-page-node-id="GrYCb2hLuuHNOpQsM7EZSL">
+      <div class="section-title" id="commandTitle" data-page-node-id="ByR4q4onXX89AQZxLH25ou"><span class="section-title-icon" data-page-node-id="4Zgase2BZOvFwpIwTW9jJs">📋</span><span data-page-node-id="O6BzthHDW8hPaNWyeLMgMX">口令解析</span><span class="section-title-count">4 项</span></div>
+      <div class="command-body">
+        <label for="commandInput" data-page-node-id="sMhEsG4VDaTGDprYzGsStJ">淘口令 / 分享链接</label>
+        <div class="command-input-row" data-page-node-id="8m2w89R17jNbZ3tKhd6Aeo"><input id="commandInput" type="text" placeholder="粘贴淘口令或分享链接" data-page-node-id="h9JG75WkbLwoRh8ze337BO"><button id="commandPasteBtn" type="button" data-page-node-id="W8aZIXgd8r1EypTrzvNoyV">粘贴</button><button id="commandClearBtn" type="button" data-page-node-id="FEzHgEIkOjRqyrVfav1oGO">清空</button></div>
+        <p class="command-hint" data-page-node-id="9EPomALCfUtGK68Ftv6sR8">粘贴淘口令/分享链接，选择下方对应入口即可尝试解析并跳转。</p>
+        <div class="entries-grid command-grid" id="commandActions" data-page-node-id="Oe6E15vMgao7frLFFnjkYB"></div>
+        <p class="command-result" id="commandResult" hidden data-page-node-id="omsX5ueCBXq3wprBZfyOFQ"></p>
+      </div>
+    </section>
+  </div>
+
+  <div class="empty-state" id="emptyState" hidden data-page-node-id="miz5q0wjI8Ba9UQuViTdtz">
+    <div class="empty-icon" data-page-node-id="dgjCNhWQJ8UVswFCGgDjP7">🧺</div>
+    <p data-page-node-id="SOSaPET564PeKpKuMFEsgv">还没有配置板块</p>
+    <span data-page-node-id="BtkEuCaY5HRUNbEJMVMqsV">点击右下角 ⚙ 添加第一个板块</span>
+  </div>
+
+  <footer class="footer" data-page-node-id="fQXcnCOjbp4GwpOZn3Cy0a">
+    <span id="footerText" data-page-node-id="xBsntNGe10xWSmlXLLFWT7">用心挑选每一份新鲜</span>
+  </footer>
+</main>
+
+<!-- ========== 子界面 ========== -->
+<main class="app sub-view" id="subView" hidden data-page-node-id="1ycZlbjx7LXdDLwpwH7DCp">
+  <div class="sub-topbar" data-page-node-id="WcFQtPtr81JBhQUGe1tmGI">
+    <button class="back-btn" id="subBackBtn" type="button" aria-label="返回" data-page-node-id="cxuqMCLqhlpcu2VbojxMcK">
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" data-page-node-id="MVyBEomFjhgIGXuis1Mh5r"><path fill="currentColor" d="M15.41 7.41 14 6l-6 6 6 6 1.41-1.41L10.83 12z" data-page-node-id="4FuMiWVB3HFTELoSK862MI"/></svg>
+      <span data-page-node-id="6clFjJFh8LdCeXS6i3IP5G">返回</span>
+    </button>
+    <button class="sub-manage-btn" id="subManageBtn" type="button" title="管理本页入口" data-page-node-id="TGK87npTBANHkAy2EDBGv4">⚙ 管理本页</button>
+  </div>
+
+  <header class="sub-header" data-page-node-id="ha384hpUG7M9zXmiTMEWm3">
+    <div class="sub-icon" id="subIcon" data-page-node-id="CJ50NREZeOefmUmOhfjq2o">📋</div>
+    <h1 class="sub-title" id="subTitle" data-page-node-id="yUksG15V2il8aHQwQiGJ6n">子界面</h1>
+    <p class="sub-desc" id="subDesc" data-page-node-id="HEoYNCmtCXDglnURaBAi23"></p>
+  </header>
+
+  <section class="entries-section" data-page-node-id="ko7ovXgFmkuIguDAhmgdk4">
+    <div class="section-hint" id="subHint" data-page-node-id="t1L3TMWYhsuuu9Jq5OMe4k">— 快捷入口 —</div>
+    <div class="entries-grid" id="subGrid" data-page-node-id="NqDRy0rf1GwFughCepvtqj"></div>
+    <div class="empty-state" id="subEmptyState" hidden data-page-node-id="OmBalsC87WRQj2pB0SYrRr">
+      <div class="empty-icon" data-page-node-id="Ul2nt4wLf3soVarugFnOYz">🧺</div>
+      <p data-page-node-id="bCb4LGErhgOkMUdOgPUM3s">这个页面还没有入口</p>
+      <span data-page-node-id="EZk9fzLAbfJF4hxOSaDqF0">点击「管理本页」添加入口</span>
+    </div>
+  </section>
+
+  <footer class="footer" data-page-node-id="kUcYUV2GHVGLe1DPegVV7M">
+    <span id="subFooterText" data-page-node-id="N0tTMtMAhPPFt3B1u5Noxz">用心挑选每一份新鲜</span>
+  </footer>
+</main>
+
+<!-- 管理员身份栏（普通访问者不显示） -->
+<div class="user-bar" id="userBar" hidden data-page-node-id="5R9nbplE9wOVWKM22tWXLB">
+  <span class="user-bar-name" id="userBarName" data-page-node-id="3re1zR7cFmOCR8JQteALK5">用户</span>
+  <button class="user-bar-btn" id="userPwdBtn" type="button" title="修改密码" data-page-node-id="JMAywkfjJppGHjTttlFsMZ">🔑</button>
+  <button class="user-bar-btn" id="userLogoutBtn" type="button" title="退出登录" data-page-node-id="GlAxuhZnr4MRvhUc0qvvqh">⇥</button>
+</div>
+
+<!-- 浮动设置按钮 -->
+<button class="fab" id="settingsFab" type="button" aria-label="打开管理面板" title="管理导航" hidden data-page-node-id="qrFFcVpVBMbNWYkFbrCqUA">
+  <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" data-page-node-id="jBA1kNU3eySZY4Oj81u4TO"><path fill="currentColor" d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.06-.94l2.03-1.58a.5.5 0 0 0 .12-.64l-1.92-3.32a.5.5 0 0 0-.6-.22l-2.39.96a7.03 7.03 0 0 0-1.62-.94l-.36-2.54a.5.5 0 0 0-.5-.42h-3.84a.5.5 0 0 0-.5.42l-.36 2.54c-.59.24-1.13.56-1.62.94l-2.39-.96a.5.5 0 0 0-.6.22L2.74 8.78a.5.5 0 0 0 .12.64l2.03 1.58c-.04.3-.06.61-.06.94s.02.64.06.94l-2.03 1.58a.5.5 0 0 0-.12.64l1.92 3.32c.14.24.42.34.6.22l2.39-.96c.49.38 1.03.7 1.62.94l.36 2.54c.04.24.25.42.5.42h3.84c.25 0 .46-.18.5-.42l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.18.08.46-.02.6-.22l1.92-3.32a.5.5 0 0 0-.12-.64l-2.03-1.58zM12 15.6a3.6 3.6 0 1 1 0-7.2 3.6 3.6 0 0 1 0 7.2z" data-page-node-id="bIrLKJKdHRgGBhVyc5agPu"/></svg>
+</button>
+
+<!-- ========== 管理抽屉 ========== -->
+<div class="drawer-mask" id="drawerMask" hidden data-page-node-id="yZWypUxmGsPYoGrV3TvwAV"></div>
+<aside class="drawer" id="drawer" aria-label="管理面板" hidden data-page-node-id="OnG82eJreONz8JPkmRU4kH">
+  <div class="drawer-head" data-page-node-id="fLl3JpnyTV4C6pyJCzyEmQ">
+    <div data-page-node-id="YzIEEzJAYlHDGFe44UqtYo">
+      <h2 data-page-node-id="c8juv6wW4su1SuTaiwjiFZ">导航管理</h2>
+      <p id="drawerUser" data-page-node-id="qeCj8B52VWfUFFb2M63TiA">板块 · 入口 · 外观</p>
+    </div>
+    <button class="icon-btn" id="drawerClose" type="button" aria-label="关闭" data-page-node-id="0zfHMWsfVltFGAou01OvYu">✕</button>
+  </div>
+  <div class="account-bar" id="accountBar" data-page-node-id="YhzRG0RKPvHj3xQ7TWoUGZ">
+    <button class="btn btn-ghost btn-sm" id="changePwdBtn" type="button" data-page-node-id="if4sLDuBU5rp46D3MNHg70">修改密码</button>
+    <button class="btn btn-ghost btn-sm" id="logoutBtn" type="button" data-page-node-id="Dgqzz8FctY9DjoA6G5R4bP">退出登录</button>
+  </div>
+
+  <div class="drawer-tabs" role="tablist" data-page-node-id="bedPW5dgE5PC8MJ7rom3wA">
+    <button class="tab active" data-tab="sections" type="button" role="tab" data-page-node-id="pFYA5wrKc5snLyEJsWWoEw">板块</button>
+    <button class="tab" data-tab="command" type="button" role="tab" data-page-node-id="lqUZCC3GmSqGKaBEwOYWEl">口令板块</button>
+    <button class="tab" data-tab="icons" type="button" role="tab" data-page-node-id="7kzkpXIEqFEBhHGbVBi47j">图标库</button>
+    <button class="tab" data-tab="appearance" type="button" role="tab" data-page-node-id="16dLgQYKZTAVBaGpdI3jLU">外观</button>
+    <button class="tab" data-tab="data" type="button" role="tab" data-page-node-id="eT1aAbDacwZXridZ6hhoCe">数据</button>
+  </div>
+
+  <div class="drawer-body" data-page-node-id="HGkLSBd3jO80XB3OoAqyTQ">
+    <!-- 板块管理 -->
+    <section class="tab-panel active" id="panel-sections" role="tabpanel" data-page-node-id="hSnHWZ5SzJ3xXkLjx3KhAg">
+      <div class="panel-tip">拖拽板块排序；「口令解析」已作为内置板块一起参与上下排序（▲▼ 或拖动 ⠿）。点 ▾ 折叠/展开入口列表，方便排序操作；点板块名称可改名/图标/每行数量，点入口可编辑；✕ 删除入口或板块。改动后点底部「保存页面设置」保存生效。</div>
+      <div class="board-tools">
+        <button class="btn btn-ghost btn-sm" id="collapseAllBoardsBtn" type="button">全部收起</button>
+        <button class="btn btn-ghost btn-sm" id="expandAllBoardsBtn" type="button">全部展开</button>
+      </div>
+      <div class="section-list" id="sectionList" data-page-node-id="sxjRgr5xCxi7CGpyzWgmSu"></div>
+      <button class="btn btn-primary btn-block" id="addSectionBtn" type="button" data-page-node-id="98njM8CeFR4G541HxgvKkf">＋ 添加板块</button>
+    </section>
+
+    <!-- 口令板块管理 -->
+    <section class="tab-panel" id="panel-command" role="tabpanel" data-page-node-id="LzUAyF9gDjp5fzXxlBzeEt">
+      <div class="panel-tip">口令解析与普通板块共用一套展示顺序，回到「板块」tab 用 ▲▼ 或拖动即可上下排序。这里可设置板块名称/图标/每行数量、启用状态，并添加、编辑、删除、拖动排序板块内的自定义链接入口。改动后点底部「保存页面设置」保存生效。</div>
+      <div class="data-card" style="margin-top:0" data-page-node-id="k9EFpRprpGHBOEDrR7uYxY">
+        <h3 data-page-node-id="mSH0KTInh7AHdRnnS3JBpX">板块设置</h3>
+        <div class="form-group" data-page-node-id="aQAEq5eCjGyVBnQ0JtZomP">
+          <label data-page-node-id="X4XDMN0yyy38JeEb6Rqs9l">板块名称</label>
+          <input type="text" id="cfgCommandBoardName" placeholder="口令解析" maxlength="20" data-page-node-id="13OrE5H2fRVQZ4Mln7L8Aw">
+        </div>
+        <div class="form-group" data-page-node-id="lYfEjCnOswbILCaDHmSrxn">
+          <label data-page-node-id="4sX9XR9qgzrYo3jIS7BB41">板块图标</label>
+          <input type="text" id="cfgCommandBoardIcon" placeholder="📋 或从下方图标库选择" maxlength="500000" data-page-node-id="KFfoKBt3LimB8DHwaWQBK8">
+          <div class="emoji-picker" id="commandBoardIconPicker" data-page-node-id="qrSttX0UIA5sPAiSqhZEcE"></div>
+        </div>
+        <div class="form-group" data-page-node-id="FBGwNN6haRTXgIzcOK4ZRH">
+          <label data-page-node-id="7FSslokus5F23ZtMIRhdWg">每行入口数</label>
+          <div class="seg-control" id="commandBoardColumnsControl" data-page-node-id="IHdi53AbAbv2B4L42dhGl1">
+            <button type="button" data-value="0" class="active" data-page-node-id="tAED65QGlTiWRBxHijyBsI">跟随全局</button>
+            <button type="button" data-value="3" data-page-node-id="9eaQMHh0NJGYXUTWLfPUz4">3 个</button>
+            <button type="button" data-value="4" data-page-node-id="dBUUUE1E21CIM8nTithpnB">4 个</button>
+            <button type="button" data-value="5" data-page-node-id="kDFYUj74Akklt0E4QPQSbt">5 个</button>
+          </div>
+        </div>
+        <div class="form-group switch-row" data-page-node-id="6gtnYb0AsVnKWnIqDpnfA4">
+          <label data-page-node-id="6NEqYaH8ooYjOxgxCw6hSs">启用口令板块</label>
+          <label class="switch" data-page-node-id="5DjYwEeeVmBW7RnFNPyCMv"><input type="checkbox" id="cfgCommandBoardEnabled" checked data-page-node-id="eHhuf64GeTMANZjDFbOFJw"><span class="slider" data-page-node-id="fW30V1TKEdJ5KGL8FCDknT"></span></label>
+        </div>
+      </div>
+      <div class="data-card" data-page-node-id="7HsVnNG1VzIRnUexc43RH9">
+        <h3 data-page-node-id="8NEEFnsvYFOH3oNPRninuC">板块内入口</h3>
+        <p data-page-node-id="94qsRnx1U8D9n3jyCycJC3">按顺序展示；可拖动 ⠿ 排序，或用 ▲▼ 调整。点名称编辑。</p>
+        <div class="section-list" id="commandLinkList" data-page-node-id="6uQy9c28jhmgHypINqcjep"></div>
+        <button class="btn btn-primary btn-block" id="addCommandLinkBtn" type="button" data-page-node-id="dyCueLBcBxevgQR3QQ54y2">＋ 添加口令入口</button>
+        <div class="field-hint" data-page-node-id="caOcqIkkbxJU9Kzi4SfQvY">urlTemplate 中用 {url} 代表粘贴后解析出的商品链接；留空则直接用解析出的链接。</div>
+      </div>
+    </section>
+
+
+    <!-- 图标库管理 -->
+    <section class="tab-panel" id="panel-icons" role="tabpanel" data-page-node-id="Z3yHHQFYV0jSQDdYZXMqWi">
+      <div class="panel-tip" data-page-node-id="gIz9iu5wVymgFvv4DZPCkP">图标按分组管理。原「旧图标」已归入同名分组，导入图标在「果果图标」分组。可修改每个图标的展示文案、上传本地图标、新建分组。所有图标统一固定尺寸显示。</div>
+      <div class="iconlib-groups" id="iconLibGroups" data-page-node-id="0ED0QpH1owvDodRgPeKc1G"></div>
+      <div class="iconlib-group-bar" id="iconLibGroupBar" data-page-node-id="1OTTvFZsw8Ia0JT4Pa6wEk"></div>
+      <div class="iconlib-grid" id="iconLibIcons" data-page-node-id="YbyKKqkfj1GVbuEZRm3gNI"></div>
+      <div class="iconlib-actions" data-page-node-id="QOstaIq9LQTjpDvKjMPDVK">
+        <label class="btn btn-primary btn-block upload-label" for="iconLibFile" data-page-node-id="1IbFH5Ki9CLPzVazMrRaEN">📁 上传图标到当前分组<input type="file" id="iconLibFile" accept="image/*" multiple hidden data-page-node-id="W39n6g8HBrTSp4Ux9HdlEA"></label>
+        <button class="btn btn-success btn-block" id="saveIconLibBtn" type="button" data-page-node-id="Ez7atWJQsFnEcosv9g8tvz">保存图标库到本机</button>
+      </div>
+      <div class="field-hint" data-page-node-id="NQBCpmWwLxi5OePvzMCxwe">上传的图片会保存在当前浏览器（单张建议小于 2MB）；修改文案或增删图标后自动保存，或点「保存图标库到本机」立即生效（仅当前设备可见）。</div>
+    </section>
+
+    <!-- 外观设置 -->
+    <section class="tab-panel" id="panel-appearance" role="tabpanel" data-page-node-id="0tGSBrPKt2Gzt3uF3OyWfR">
+      <div class="form-group" data-page-node-id="iaOWSJ76XjG3meAMOUWBHR">
+        <label data-page-node-id="IbRbVuB1orCpkD059ZDvUZ">店铺名称</label>
+        <input type="text" id="cfgShopName" placeholder="芭芭农场" maxlength="30" data-page-node-id="02U6YSEa0G2vyweJvqEua2">
+      </div>
+      <div class="form-group" data-page-node-id="2aCdD3Q63DE1m8NZ2Uo86g">
+        <label data-page-node-id="DnZdCJX43DOMs3GKCwAYNj">店铺副标题</label>
+        <input type="text" id="cfgShopSubtitle" placeholder="新鲜水果 · 每日直达" maxlength="50" data-page-node-id="lLIjiomqKCmioJiRVu5SeT">
+      </div>
+      <div class="form-group" data-page-node-id="Ckv1GVT9DDGeLWlqL3HuuH">
+        <label data-page-node-id="SjizOpphg6kMm1ZWqzTVue">顶部 Logo（图片地址或上传，留空用文字店名）</label>
+        <div class="input-row" data-page-node-id="MJHjCEAm9ESwpxqZlntxN4">
+          <input type="text" id="cfgLogoUrl" placeholder="https://... 或留空" data-page-node-id="LNelwhQqDVzW9WGYMBIL42">
+          <label class="upload-btn" title="上传 Logo" data-page-node-id="FuX4cTj4CDHVXbUUfyK2xH">📁<input type="file" id="cfgLogoFile" accept="image/*" hidden data-page-node-id="WoBnmbzQmjPdncGFmG6dmA"></label>
+        </div>
+        <div class="logo-preview" id="logoPreview" hidden data-page-node-id="0UyXezQu7QE5arfPwhUEeP"><img id="logoPreviewImg" alt="Logo 预览" data-page-node-id="Ots0MKlwV988F7PJfN5aHh"></div>
+        <button class="link-btn" id="clearLogoBtn" type="button" data-page-node-id="BjLf1aueUHpx9S9niLOL6E">清除 Logo，使用文字店名</button>
+      </div>
+
+      <div class="divider" data-page-node-id="AwqvHAcGq6JPC72skd6AMb"></div>
+
+      <div class="form-group" data-page-node-id="FtMxHGmeHpUEX1NpmvPboU">
+        <label data-page-node-id="emxu14zGaq3AwcTfiNzyNC">每行显示数量（全局默认）</label>
+        <div class="seg-control" id="defaultColumnsControl" data-page-node-id="K4H9e2sBfy8n5wHOI93ntA">
+          <button type="button" data-value="3" data-page-node-id="wYiiUuZgASnDRqPwqscwRB">每行 3 个</button>
+          <button type="button" data-value="4" data-page-node-id="jw2DOX5gk1BjIV0RxN1Zo1">每行 4 个</button>
+          <button type="button" data-value="5" data-page-node-id="HMtQV3eYMkeSw5iSnnkzex">每行 5 个</button>
+        </div>
+        <div class="range-hint" data-page-node-id="HTFSJ9KjmvhOPMjuSjElba">单个板块可单独覆盖此设置</div>
+      </div>
+
+      <div class="divider" data-page-node-id="6Xdqn2mtxM78Chzcx0zsFW"></div>
+
+      <div class="form-group" data-page-node-id="L7JGNxUu3I6ISS3NI3r6pW">
+        <label data-page-node-id="T6yHLoEfcO5QLNk4iPSAxB">背景类型</label>
+        <div class="seg-control" id="bgTypeControl" data-page-node-id="z5VtYT9ntfRvVml90lihpQ">
+          <button type="button" data-value="image" class="active" data-page-node-id="0gAUZL2h1vK4AkYjY31Rah">图片</button>
+          <button type="button" data-value="color" data-page-node-id="dNARFfrvX86BoTUMZGa87b">纯色</button>
+        </div>
+      </div>
+      <div class="form-group" id="bgImageGroup" data-page-node-id="oX9iPELKtHzc95P8mHfuAW">
+        <label data-page-node-id="cP1Uo5KzKFDUjHEqlBTKqm">背景图片</label>
+        <div class="input-row" data-page-node-id="SeiObVmYWZfVbWE1Itm4DS">
+          <input type="text" id="cfgBgImage" placeholder="图片地址，或使用下方上传" data-page-node-id="kN614nhEnerCH8Wfx76fpe">
+          <label class="upload-btn" title="上传背景图" data-page-node-id="9o10StVEYOVukMUoRLqSf8">📁<input type="file" id="cfgBgFile" accept="image/*" hidden data-page-node-id="tJJDKVZDyVsom7Dd2u4xSC"></label>
+        </div>
+        <button class="btn btn-ghost btn-sm" id="useDefaultBgBtn" type="button" data-page-node-id="vuC2VOWiRuGu0qqwE2ZII0">使用默认「芭芭农场」背景</button>
+      </div>
+      <div class="form-group" id="bgColorGroup" hidden data-page-node-id="KTdpbHyxitTyCfLJlY2lMx">
+        <label data-page-node-id="2c910FAK1PsfELmgFYwZHF">背景颜色</label>
+        <div class="input-row color-row" data-page-node-id="mS1nmURkmbH4e9VqPsSGsL">
+          <input type="color" id="cfgBgColorPicker" value="#7fc8a9" data-page-node-id="rmfb9iPFwEIlLPAMKaFnPY">
+          <input type="text" id="cfgBgColor" placeholder="#7fc8a9" data-page-node-id="L3LMeECgttWnlyFVdjHYkY">
+        </div>
+      </div>
+      <div class="form-group" data-page-node-id="a8rDPpY3XhCaukZiriL45e">
+        <label data-page-node-id="dvxFoodPBePcZlRS03NT7Y">背景遮罩透明度 <span class="value-tag" id="bgOverlayValue" data-page-node-id="zXiB3NZhZReQGG5yTiGlzF">25%</span></label>
+        <input type="range" id="cfgBgOverlay" min="0" max="90" value="25" data-page-node-id="f4YtTD8USXOfQtDl5mX5Us">
+        <div class="range-hint" data-page-node-id="AjbmMiKpvwX4uTzhoMYda9">调高可让卡片文字更清晰</div>
+      </div>
+      <div class="form-group" data-page-node-id="TJ9hqPuFID2VyeRVx7y7h3">
+        <label data-page-node-id="e4Ox5SZs9AXjiGlZGw2hhC">背景模糊 <span class="value-tag" id="bgBlurValue" data-page-node-id="vKaTCHHpu7a8mB7Jhn89Og">0px</span></label>
+        <input type="range" id="cfgBgBlur" min="0" max="20" value="0" data-page-node-id="Zx1UfArQxdE5cGtDls3tAO">
+      </div>
+
+      <div class="divider" data-page-node-id="6gkpZUr7s02nHzaJoWGW5k"></div>
+
+      <div class="form-group" data-page-node-id="IyRMp6UHqEy0cDJ6deV1Ps">
+        <label data-page-node-id="YBgdqLkS6wIm0SdMCFAAVj">主题风格</label>
+        <div class="theme-grid" id="themeGrid" data-page-node-id="0TsNd8PuMcgjAoqodl2rMR"></div>
+      </div>
+      <div class="form-group" data-page-node-id="XNQ53Fx46174FELg1WQDKO">
+        <label data-page-node-id="FhxSaKrk6NnGwD5MSOnG4v">主题主色 <span class="value-tag" id="primaryColorValue" data-page-node-id="baDXRmHt71R6frYcsP3ami">#4CAF50</span></label>
+        <div class="input-row color-row" data-page-node-id="ZrRtG5USXZ9ZER1awailxB">
+          <input type="color" id="cfgPrimaryPicker" value="#4caf50" data-page-node-id="uUYoSHV4q4VyEod7MUCJow">
+          <input type="text" id="cfgPrimary" placeholder="#4CAF50" data-page-node-id="KzZWNI50NFJzXq7tadZ3Bm">
+        </div>
+      </div>
+      <div class="form-group" data-page-node-id="A5HIqskzVD2HbKL3pA7XNn">
+        <label data-page-node-id="pRvvleihDaZgkiNgoEJp4p">卡片圆角 <span class="value-tag" id="radiusValue" data-page-node-id="xnAx7rNUw99GgUnPZwTYoD">20px</span></label>
+        <input type="range" id="cfgRadius" min="4" max="32" value="20" data-page-node-id="F4Ovgeylq2A0GDuwEqBKxm">
+      </div>
+      <div class="divider" data-page-node-id="j0IRU66q5mwsC9wCsWZwW5"></div>
+      <div class="form-group">
+        <label>置顶公告（支持新增多条，按顺序展示）</label>
+        <div id="announcementList" class="announcement-list"></div>
+        <button class="btn btn-ghost btn-sm" id="addAnnouncementBtn" type="button">＋ 新增公告</button>
+        <div class="field-hint">每条公告可单独设置文字、文字颜色、跳转链接（与入口一样支持淘宝转换/App 唤起）、外框颜色与启用状态；文字留空或关闭启用的公告不显示。▲▼ 调整顺序，✕ 删除。改动后点底部「保存页面设置」保存生效。</div>
+      </div>
+      <div class="form-group" data-page-node-id="LjCjaghT7AeMltUlxZiopr">
+        <label data-page-node-id="7YNI2huZLlgCX9RRyhEyzG">口令解析按钮配置（JSON，每项含 name、icon、urlTemplate）</label>
+        <textarea id="cfgCommandLinks" rows="5" placeholder='[{"name":"秒杀5.7万","icon":"🔥","urlTemplate":"{url}"}]'></textarea>
+        <div class="field-hint" data-page-node-id="eRsKhADveCNRWuTU1CysDS">urlTemplate 中使用 {url} 代表解析出的商品链接。可为每个按钮设置不同模板；纯淘口令需云端解析接口支持，纯本地模式请直接粘贴淘宝分享链接。</div>
+      </div>
+      <div class="form-group" data-page-node-id="fg2NqBiJ9I07HFnaMtlGQh">
+        <label data-page-node-id="1G143lGOAXHrY2r2cLsLy5">底部文字</label>
+        <input type="text" id="cfgFooterText" placeholder="用心挑选每一份新鲜" maxlength="60" data-page-node-id="kYqzR0qIcbYdEeFejSQkzP">
+      </div>
+    </section>
+
+    <!-- 数据管理 -->
+    <section class="tab-panel" id="panel-data" role="tabpanel" data-page-node-id="8wtOPIyHaHEz90xKXWWmtZ">
+      <div class="about-note" style="margin-top:0" data-page-node-id="kSHKI0YM3Dj2bXIyyAJB0E">保存说明：入口/板块修改后会自动保存到当前浏览器，也可点抽屉底部「保存页面设置」立即保存；仅本机可见，不跨设备同步。</div>
+      <div class="data-card" id="visitStatsCard" data-page-node-id="TQHFFRymK1sc1x0i7WmOm9">
+        <h3 data-page-node-id="r9f8hTpa8r86uUvJBwU42J">网站访问记录</h3>
+        <p data-page-node-id="jLpEQpHPPWIi62rrsxJNKT">统计当前浏览器的每日页面访问次数（PV），数据保存在本机。</p>
+        <div class="visit-stat-grid" id="visitStatSummary" data-page-node-id="dvATRV3Cm1hsEbZuKKTOdl">
+          <div class="visit-stat" data-page-node-id="K990FML8nokwxjKRdvZBY5"><strong data-page-node-id="xUGahehT9mrg2r94YMVPkD">—</strong><span data-page-node-id="3tHeerlPegnJJljknAR8C3">今日访问</span></div>
+          <div class="visit-stat" data-page-node-id="UfswdLpLDPeeA52OTrLEHJ"><strong data-page-node-id="LypjWeuHBNbOt2fkemIf3x">—</strong><span data-page-node-id="4Mdj7c24ky7fEyLmrBfXWm">昨日访问</span></div>
+          <div class="visit-stat" data-page-node-id="iWKS5qsk7jsuqlq6zL1iai"><strong data-page-node-id="wU2BqTv3j1o90GjH0gRLKt">—</strong><span data-page-node-id="ff80T5wnntHWUK2t1a1Kcf">累计访问</span></div>
+        </div>
+        <div class="visit-chart-head" data-page-node-id="PsTOtr3XsjKS0FcE9Ud3vn"><strong data-page-node-id="p5CDfkCF21VJyf1yPF7iQu">每日访问趋势</strong><select id="visitRange" aria-label="访问统计时间范围" data-page-node-id="l3qa1eFYABbuNTinclPPWB"><option value="7" data-page-node-id="ncIxI7wt3XaBPrhK0XD7Gq">近7天</option><option value="30" selected data-page-node-id="VBXClgmagqdIvrO41DHqCF">近30天</option><option value="90" data-page-node-id="bQFUE4aVGQrUoVa0q20xlP">近90天</option></select></div>
+        <div id="visitHistory" class="visit-history" data-page-node-id="pscgkDhe3ZQBLeMjXcssGH"><div class="visit-empty" data-page-node-id="82ith3dOMpZW2z9UvhfCkl">正在加载访问记录…</div></div>
+        <button class="btn btn-ghost btn-block" id="refreshVisitStats" type="button" data-page-node-id="NoOsnrgCS8yXQ7PYtC4rmO">刷新访问记录</button>
+        <div class="visit-note" id="visitStatsNote" data-page-node-id="EueLQ8XGcq7g4jR3x377FZ">访问次数按页面打开次数统计，同一访客重复打开会重复计数。</div>
+      </div>
+      <div class="data-card" data-page-node-id="dE3ASVBs0bvFWvFsZA51hc">
+        <h3 data-page-node-id="aUGVyIJOGHefWxrlwETHJV">导出配置</h3>
+        <p data-page-node-id="llAbSwc4bQUXKTwKTi9eBd">把当前所有板块与外观配置保存为 JSON 文件，方便备份或迁移。</p>
+        <button class="btn btn-primary btn-block" id="exportBtn" type="button" data-page-node-id="EIfGuAHN8wdXNghElChQMo">导出配置 JSON</button>
+      </div>
+      <div class="data-card" data-page-node-id="9xxrxdZlOdhAndZDlUsZ4I">
+        <h3 data-page-node-id="Ou3nnVs8Yz1i8nnPwpLkBO">导入配置</h3>
+        <p data-page-node-id="RvGIMAnC7KV0cSoCBjDxEQ">从 JSON 文件恢复配置，将覆盖当前设置。</p>
+        <label class="btn btn-ghost btn-block upload-label" for="importFile" data-page-node-id="S4KccFQl9QpzHGjiENiZp5">选择 JSON 文件<input type="file" id="importFile" accept="application/json,.json" hidden data-page-node-id="vlFM1GR30N9UMNzIaqC5Fq"></label>
+      </div>
+      <div class="data-card" data-page-node-id="VUEHOPuKlCrEfqXggm4e6C">
+        <h3 data-page-node-id="BDsP8TPbiAwtT6SIsJJZrI">恢复默认</h3>
+        <p data-page-node-id="ObhuVfIB1pBDCZP5BPk8q1">清空自定义内容，恢复初始示例板块与入口。</p>
+        <button class="btn btn-danger btn-block" id="resetBtn" type="button" data-page-node-id="8b1fF3frwk3FUaVIdNSGHd">恢复默认配置</button>
+      </div>
+      <div class="data-card" id="accountCard" data-page-node-id="XYBXHpPAWokEfDYejZUT5k">
+        <h3 data-page-node-id="3IObUAJkeFgaNUCrg2BKRD">账号管理（管理员）</h3>
+        <p data-page-node-id="jen3zXwRzVKhrvisXfDuJ7">查看注册人数与各账号密码，调整角色/状态、重置密码。密码由服务端下发，仅管理员可见；权限在服务端强制校验。</p>
+        <div class="account-stats" id="accountStats" hidden data-page-node-id="FR8IFco3LEiNn2b51C9Y8X"></div>
+        <div class="account-toolbar" data-page-node-id="Iye3eNZ4zgcmQPvOhUhAUm">
+          <button class="btn btn-ghost" id="loadAccountsBtn" type="button" data-page-node-id="RzOiKCFCYmIuSZBzhC1tZp">刷新账号列表</button>
+          <label class="account-reveal-all" data-page-node-id="Om7FxWh28OFsl0iMTEYgvA"><input type="checkbox" id="revealAllPwd" data-page-node-id="m016JHV9OufeJnowsoEkr0"> 显示全部密码</label>
+        </div>
+        <div id="accountList" class="account-list" hidden data-page-node-id="Sgymx8jArZy27JfrlLFL6j"></div>
+      </div>
+      <div class="about-note" data-page-node-id="fQDc9x6KcJ2gaCePhAtY5X">所有配置（板块/入口/外观/图标库）修改后自动保存在当前浏览器；仅管理员可修改。</div>
+    </section>
+  </div>
+
+  <div class="drawer-foot" data-page-node-id="cdzSD9M4ErRW0kFhZ1AEKZ">
+    <button class="btn btn-ghost" id="cancelBtn" type="button" data-page-node-id="LLDkae7lPsHoHxRdoJkmx0">取消</button>
+    <button class="btn btn-primary" id="saveBtn" type="button" data-page-node-id="ZtzsfoW7NqvojzT6h52dPY">保存页面设置</button>
+  </div>
+</aside>
+
+<!-- ========== 口令入口编辑弹窗 ========== -->
+<div class="modal-mask" id="commandEntryModalMask" hidden data-page-node-id="S7Zna4nr5TKL3BSMROuRRa"></div>
+<div class="modal" id="commandEntryModal" role="dialog" aria-modal="true" aria-label="编辑口令入口" hidden data-page-node-id="gAGohxNacTAIiJPTRZAhQE">
+  <div class="modal-head" data-page-node-id="GDnsAqxnnLOyYcNrCDLRCP">
+    <h3 id="commandEntryModalTitle" data-page-node-id="wmXX1FHRr2ryXE67X0OUv6">添加口令入口</h3>
+    <button class="icon-btn" id="commandEntryModalClose" type="button" aria-label="关闭" data-page-node-id="6yip0bJth7RbGWv4i5F8RE">✕</button>
+  </div>
+  <div class="modal-body" data-page-node-id="9FsoycowehhsaDe4y2nbiO">
+    <div class="form-group" data-page-node-id="j1eVW82Ip3CyA28mGxFqCN">
+      <label data-page-node-id="MsG96Ohx2s4ECD0luo5ErQ">入口名称 <span class="required" data-page-node-id="FEPXYyziqudHUPXDoNYDWP">*</span></label>
+      <input type="text" id="cmdEntryName" placeholder="例如：秒杀5.7万" maxlength="20" data-page-node-id="rw1EAbWWJTbmX7wITn8qwQ">
+    </div>
+    <div class="form-group" data-page-node-id="IOEXaxoes0f2IvY91Y71AA">
+      <label data-page-node-id="xF9HIfB68VvDM0AwF9AEPv">图标</label>
+      <input type="text" id="cmdEntryIcon" placeholder="🔥 或从下方图标库选择" maxlength="500000" data-page-node-id="eCLCSSygKx90xcagicP4Ez">
+      <div class="emoji-picker" id="cmdEntryIconPicker" data-page-node-id="1NO7FK4aAqCMpBwQe0a92N"></div>
+    </div>
+    <div class="form-group" data-page-node-id="G3cAbUErnnycXnLoKx6fWE">
+      <label data-page-node-id="F75Il1h7VCxbDiJi7J47Sq">副标题（可选）</label>
+      <input type="text" id="cmdEntryDesc" placeholder="简短说明" maxlength="30" data-page-node-id="g4GMf9Lte96SsHQQFO8Shw">
+    </div>
+    <div class="form-group" data-page-node-id="G9WF6GEN0fdmFBe0GUX712">
+      <label data-page-node-id="KJ3MvmxbBw6pmWmkidefAn">链接模板 urlTemplate</label>
+      <input type="text" id="cmdEntryUrlTemplate" placeholder="{url}" data-page-node-id="FewsX4jpFCHNcpeYsCcV9y">
+      <div class="field-hint" data-page-node-id="WgcWuRSJG1j3P1KPvCeXhK">用 {url} 代表解析出的商品链接；留空则直接用解析出的链接。也可填固定 App 协议链接。</div>
+    </div>
+    <div class="form-group">
+      <label>入口外框颜色（凸显重要入口）</label>
+      <div class="input-row color-row">
+        <input type="color" id="cmdEntryBorderColor" value="#e53935">
+        <label class="switch"><input type="checkbox" id="cmdEntryBorderEnabled"><span class="slider"></span></label>
+        <span>启用外框高亮</span>
+      </div>
+      <div class="color-swatches" id="cmdEntryBorderSwatches"></div>
+    </div>
+    <div class="form-group switch-row" data-page-node-id="DOQIuYf1LAAD9Yvquh7cHO">
+      <label data-page-node-id="vICjpFize9lqmcfppsmjLm">启用该入口</label>
+      <label class="switch" data-page-node-id="0KIyMyqpGTO0eFQHDTrZEJ"><input type="checkbox" id="cmdEntryEnabled" checked data-page-node-id="mKVi0DDs3Ka9HZMNZ3nG4B"><span class="slider" data-page-node-id="kpo6L5UOfaRUiKO8ikpkAB"></span></label>
+    </div>
+  </div>
+  <div class="modal-foot" data-page-node-id="nxKb8d3q5XvKLnWtGSZUiK">
+    <button class="btn btn-ghost" id="cmdEntryCancelBtn" type="button" data-page-node-id="1EIKQ3F8f74xsEPFlrDypS">取消</button>
+    <button class="btn btn-primary" id="cmdEntrySaveBtn" type="button" data-page-node-id="xLsIgwbcVu9TcjEDb9Gohj">保存入口</button>
+  </div>
+</div>
+
+<!-- ========== 板块编辑弹窗 ========== -->
+<div class="modal-mask" id="sectionModalMask" hidden data-page-node-id="bRjU7XQEZEMvToMZ2Uuq9N"></div>
+<div class="modal" id="sectionModal" role="dialog" aria-modal="true" aria-label="编辑板块" hidden data-page-node-id="s0tMSZcN3sFJYNKWZKzY43">
+  <div class="modal-head" data-page-node-id="Ycu8mBe0s35ObQaqilVPCx">
+    <h3 id="sectionModalTitle" data-page-node-id="oBrj66E7BXFh6ccXuIUkEc">编辑板块</h3>
+    <button class="icon-btn" id="sectionModalClose" type="button" aria-label="关闭" data-page-node-id="obfDVqajGzEgv0zicO4Px4">✕</button>
+  </div>
+  <div class="modal-body" data-page-node-id="5USOVs9r3edQVc9TYUMahh">
+    <div class="form-group" data-page-node-id="5UCBFKK6xACN8iCYhHAulN">
+      <label data-page-node-id="pCAXDnAlFr1IdolRMKP0NB">板块名称 <span class="required" data-page-node-id="rHg1PW7ra5stsgJofFCx8O">*</span></label>
+      <input type="text" id="sectionName" placeholder="例如：快捷入口" maxlength="20" data-page-node-id="u8AHUJBQ5IoBAgX9OtKc2S">
+    </div>
+    <div class="form-group" data-page-node-id="OkCdYZf2lMawE4QGKQlGVd">
+      <label data-page-node-id="x5rFDAXs6Zg2O5B4hflTMm">板块图标</label>
+      <input type="text" id="sectionIcon" placeholder="⚡ 或从下方图标库选择" maxlength="500000" data-page-node-id="5ZGwoxT8XunZJk1mWGVh0L">
+      <div class="emoji-picker" id="sectionEmojiPicker" data-page-node-id="U2fJQwdX8UPmbP8RJiAWBW"></div>
+    </div>
+    <div class="form-group" data-page-node-id="WTOpBFfvd8n9t5KkRLoqhZ">
+      <label data-page-node-id="q9prMJg8oBxdc1qUwvY2k4">每行显示数量</label>
+      <div class="seg-control" id="sectionColumnsControl" data-page-node-id="qv0WE6FARQUpIiC7GViRTH">
+        <button type="button" data-value="0" data-page-node-id="8StaagzW0xTN8ArhJ4a1hq">跟随全局</button>
+        <button type="button" data-value="3" data-page-node-id="EszKWI6rwjAepgc9QAVpxp">3 个</button>
+        <button type="button" data-value="4" data-page-node-id="6fToQ3LQtjp5XgemhDcHHT">4 个</button>
+        <button type="button" data-value="5" data-page-node-id="bqBs3QOUSGNr2dOZkTcBa3">5 个</button>
+      </div>
+    </div>
+    <div class="form-group checkbox-row" data-page-node-id="KE7JX4doB5jAcw6XOmT1tN">
+      <label class="switch" data-page-node-id="ej0u6Pd9w8YEt3PC8EXdkP"><input type="checkbox" id="sectionEnabled" checked data-page-node-id="fxksNKm1Lv9WJTYQNEjIkV"><span class="slider" data-page-node-id="axBq4e2IAst9OQnG1BHVU3"></span></label>
+      <span data-page-node-id="GP6xnK1nQaZEkFkkjBpm5f">显示该板块</span>
+    </div>
+  </div>
+  <div class="modal-foot" data-page-node-id="MXXFQ6HrXuZvALdPuM6A7u">
+    <button class="btn btn-ghost" id="sectionCancelBtn" type="button" data-page-node-id="AMZXT7s6QFDJh6pHiW2fcC">取消</button>
+    <button class="btn btn-primary" id="sectionSaveBtn" type="button" data-page-node-id="6pnB5z6G6NGbW073bz9fAN">保存板块</button>
+  </div>
+</div>
+
+<!-- ========== 入口编辑弹窗 ========== -->
+<div class="modal-mask" id="entryModalMask" hidden data-page-node-id="sCSt3S6U7fERdS9eid5CD5"></div>
+<div class="modal" id="entryModal" role="dialog" aria-modal="true" aria-label="编辑入口" hidden data-page-node-id="naHrgIHedIdYsMR0zPKC3A">
+  <div class="modal-head" data-page-node-id="tbl0x6PqGPChERpHZhf33U">
+    <h3 id="entryModalTitle" data-page-node-id="xoCh1SA9k6JbqjXy7W7LVf">编辑入口</h3>
+    <button class="icon-btn" id="entryModalClose" type="button" aria-label="关闭" data-page-node-id="GsDFRwMKpoHIJnF0MFWDI0">✕</button>
+  </div>
+  <div class="modal-body" data-page-node-id="GmVrkgV2Q3Gi91bFAJhDfL">
+    <div class="form-group" data-page-node-id="qPvhPabZ3arxYgdLM7NNSV">
+      <label data-page-node-id="UN5sCfvVgFIRFMe1eujAO4">入口名称 <span class="required" data-page-node-id="DkNlhbaNIsitUlAYquGZBH">*</span></label>
+      <input type="text" id="entryName" placeholder="例如：点淘激活" maxlength="20" data-page-node-id="AkGje38HCIKSA81XbAymrc">
+    </div>
+    <div class="form-group" data-page-node-id="0DdcRdJC5ImvYLmsZgClNh">
+      <label data-page-node-id="F6RfXNtfO0PryUo8G48GGC">副标题（可选，显示在名称下方）</label>
+      <input type="text" id="entryDesc" placeholder="例如：粘贴分享链接 · 点淘下单" maxlength="40" data-page-node-id="37D5wzE5Dmaz3kKTDtf8if">
+    </div>
+    <div class="form-group" data-page-node-id="YJcguLFOUKYmiBBu4n1qL2">
+      <label data-page-node-id="CVjd43LCcxH0ULvQJ7TlTf">图标（Emoji 或图片地址）</label>
+      <div class="input-row" data-page-node-id="Ft7GFARtjmYkbaJwOX0m5g">
+        <input type="text" id="entryIcon" placeholder="🛒 或从下方图标库选择" maxlength="500000" data-page-node-id="Nb0MMG9XBakGaI04XAJiPj">
+        <label class="upload-btn" title="上传图标" data-page-node-id="n5rsK1vSpnRWQ4xMkCofap">📁<input type="file" id="entryIconFile" accept="image/*" hidden data-page-node-id="VSju6rGHfomRPzKvyEcEYn"></label>
+      </div>
+      <div class="emoji-picker" id="emojiPicker" data-page-node-id="Gp9L5fq4bJv0tVi8cnJVP8"></div>
+    </div>
+
+    <div class="form-group" data-page-node-id="A8S0Qm3hHM27NpkHbO1lA7">
+      <label data-page-node-id="Z0ZjwJXNbowyrOv0mNCFtK">入口文字颜色</label>
+      <input type="color" id="entryTextColor" value="#ffffff" data-page-node-id="ogFTPjHD5co0G3JuloGVs5">
+    </div>
+    <div class="form-group checkbox-row" data-page-node-id="sibRmH2HDj1wOsLuYnwDdf">
+      <label class="switch" data-page-node-id="ymS47MczWsNJC8NcqzyyGz"><input type="checkbox" id="entryBold" data-page-node-id="UQzMeIbVNdoDdGkpBStchH"><span class="slider" data-page-node-id="oiykivQ2smkB1EGBvtlCVB"></span></label>
+      <span data-page-node-id="FfrJ2lfFdggh26ugffZKBl">入口文字加粗</span>
+    </div>
+    <div class="form-group">
+      <label>入口外框颜色（凸显重要入口）</label>
+      <div class="input-row color-row">
+        <input type="color" id="entryBorderColor" value="#e53935">
+        <label class="switch"><input type="checkbox" id="entryBorderEnabled"><span class="slider"></span></label>
+        <span>启用外框高亮</span>
+      </div>
+      <div class="color-swatches" id="entryBorderSwatches"></div>
+      <div class="field-hint">开启后卡片显示彩色描边与外发光，可点上方色块快速选色。</div>
+    </div>
+    <div class="form-group" id="entryActionGroup" data-page-node-id="BJ5OEFga7v2uduTgo9DL89">
+      <label data-page-node-id="odi68h9K0e31qNL9yamDDZ">点击行为</label>
+      <div class="seg-control" id="entryActionControl" data-page-node-id="bDQnEI2DMkwqIpHaVJBwFI">
+        <button type="button" data-value="link" class="active" data-page-node-id="ZkBTflsv5KNkxKq6IzWfvZ">跳转链接 / 唤起 App</button>
+        <button type="button" data-value="sub" data-page-node-id="ITNILMc1TH6FG3gTu2Yw4s">进入子界面</button>
+      </div>
+      <div class="field-hint" data-page-node-id="NasdG7ZY4PwMa6Ht3VCOeK">选择「进入子界面」后，可为该入口配置一个包含多个小入口的独立页面。</div>
+    </div>
+
+    <div class="form-group" id="entryUrlGroup" data-page-node-id="WFYieHvAnK4wRgOBYNVtHe">
+      <label data-page-node-id="nWHlz0cUAM0SWxOZvyaKqy">跳转链接 / App 唤起地址 <span class="required" data-page-node-id="u9GsWtJXiLVTgJZF6kl3ZT">*</span></label>
+      <input type="text" id="entryUrl" placeholder="粘贴淘宝/天猫普通网页链接或 App 协议" data-page-node-id="ICMnHlnz37hjGldlS8BbmZ">
+      <button class="btn btn-ghost btn-sm" id="convertEntryUrlBtn" type="button" data-page-node-id="CuRwLNwMZzfIsg8T7yqqIr">转换为淘宝 App 唤起链接</button>
+      <div class="field-hint" data-page-node-id="LH5DWpVFbcCBKiQdK1jqQv">粘贴淘宝/天猫商品、店铺或活动网页后可转换为 taobao:// 唤起地址；非淘宝域名无法保证转换为对应 App 深链。</div>
+      <div class="form-group" id="entryMoveGroup" data-page-node-id="PAtgiIUtioMvFrbI1reQj3"><label data-page-node-id="2CDMZ8gSDjyhTHEhrnLoPl">所属板块</label><select id="entryTargetSection" data-page-node-id="mSaschwQoGdBdkptlEYeC5"></select></div>
+    </div>
+
+    <div class="subentries-box" id="subEntriesBox" hidden data-page-node-id="aWISKGADJL0McnzhCkpMm9">
+      <div class="subentries-head" data-page-node-id="feomn6CnH6A3Mebo0BBNfQ">
+        <strong data-page-node-id="OeRDaJtrZAnedyBCfU8TG2">子界面里的小入口</strong>
+        <button class="btn btn-ghost btn-sm" id="addChildBtn" type="button" data-page-node-id="TzC1SIr2LCD2TdNFemIBOK">＋ 添加</button>
+      </div>
+      <div class="child-list" id="childList" data-page-node-id="bbKdQZJYCT7d4uUlVrw77M"></div>
+      <div class="field-hint" data-page-node-id="fO37O3QaDNNAzh8e20IvjG">点击子入口可编辑，可拖拽或用 ▲▼ 调整顺序。子入口点击后直接跳转链接或唤起 App。</div>
+    </div>
+
+    <div class="form-group checkbox-row" data-page-node-id="5i2BSuRRKAd7bhwvfAiYkE">
+      <label class="switch" data-page-node-id="4xuA0sl8eKbC8shP0qEg0c"><input type="checkbox" id="entryEnabled" checked data-page-node-id="ndYku7qhFgQHk8ZJMUObEx"><span class="slider" data-page-node-id="aztIS4g9fcBtXMLDC80C0P"></span></label>
+      <span data-page-node-id="4Lfm582T49odNtzDD3CQj2">启用该入口</span>
+    </div>
+  </div>
+  <div class="modal-foot" data-page-node-id="NkDldEhLvoCYfyyINLkZHh">
+    <button class="btn btn-danger" id="entryDeleteBtn" type="button" hidden>删除入口</button>
+    <button class="btn btn-ghost" id="entryCancelBtn" type="button" data-page-node-id="F1hSJuUN6EI5doFFCuq6ao">取消</button>
+    <button class="btn btn-primary" id="entrySaveBtn" type="button" data-page-node-id="GBlAcn9wn0h6imHcAB2TMD">保存入口</button>
+  </div>
+</div>
+
+<!-- ========== 子入口编辑弹窗 ========== -->
+<div class="modal-mask" id="childModalMask" hidden data-page-node-id="VW3xXIwiHYjwV3nAQ52UUB"></div>
+<div class="modal" id="childModal" role="dialog" aria-modal="true" aria-label="编辑子入口" hidden data-page-node-id="4HkFxDJGqq6FXxoEy5eOK3">
+  <div class="modal-head" data-page-node-id="c3ZUgYwWbgAymTY52lcywB">
+    <h3 id="childModalTitle" data-page-node-id="aN0c2qSne7maA1zXGFubn5">编辑子入口</h3>
+    <button class="icon-btn" id="childModalClose" type="button" aria-label="关闭" data-page-node-id="bDD8jH2Io64SVSGhRrE7wz">✕</button>
+  </div>
+  <div class="modal-body" data-page-node-id="ebzvmDCJCCtaACSVz8yr0L">
+    <div class="form-group" data-page-node-id="s9kBAi40N5ZKBam2cvkDbf">
+      <label data-page-node-id="lglgqKsCJ9rzwEKToUrqoS">名称 <span class="required" data-page-node-id="vkbxDtrEtx9BNYsB1JCqTT">*</span></label>
+      <input type="text" id="childName" placeholder="例如：点淘激活" maxlength="20" data-page-node-id="soA5MxlPDHx2omwWyGx04K">
+    </div>
+    <div class="form-group" data-page-node-id="hnRYIDiKIgvVJVCWBSO7lb">
+      <label data-page-node-id="g8BEtM3HdSIOwhjXamEFbk">副标题（可选）</label>
+      <input type="text" id="childDesc" placeholder="粘贴分享链接 · 点淘下单" maxlength="40" data-page-node-id="Z0ZUEWUkpmGPBYW7n1N6Xo">
+    </div>
+    <div class="form-group" data-page-node-id="wPwXZWyF0ac93ZyWWLFaCw">
+      <label data-page-node-id="evrCpnbE4uvmW0qGHTQSUf">图标（Emoji 或图片地址）</label>
+      <div class="input-row" data-page-node-id="VoLF8IPdiLrxOm8ECpYDUM">
+        <input type="text" id="childIcon" placeholder="⚡ 或从下方图标库选择" maxlength="500000" data-page-node-id="JvPnklP0YtDnkhseFvUtXM">
+        <label class="upload-btn" title="上传图标" data-page-node-id="Q2XfJHc027OYNA31tFrasK">📁<input type="file" id="childIconFile" accept="image/*" hidden data-page-node-id="7qGkK0esE1xUqt9qXOmwhu"></label>
+      </div>
+      <div class="emoji-picker" id="childEmojiPicker" data-page-node-id="dzu65Uj78bO2QNUMj0NTHd"></div>
+    </div>
+    <div class="form-group" data-page-node-id="aBkAVaZGwP03Z36lKc6Bxi">
+      <label data-page-node-id="bsoboHHdsBSzvRzwFng47R">跳转链接 / App 唤起地址 <span class="required" data-page-node-id="Ko7r0Esy18dl4Yh42dXVYA">*</span></label>
+      <input type="text" id="childUrl" placeholder="粘贴淘宝网页链接或 App 唤起协议" data-page-node-id="9MSY7WklYfETh9SmDoPZZt">
+      <button class="btn btn-ghost btn-sm" id="convertChildUrlBtn" type="button" data-page-node-id="MyC9UzGvAVwpnVt6Pi99io">转换为淘宝 App 唤起链接</button>
+    </div>
+    <div class="form-group">
+      <label>入口外框颜色（凸显重要入口）</label>
+      <div class="input-row color-row">
+        <input type="color" id="childBorderColor" value="#e53935">
+        <label class="switch"><input type="checkbox" id="childBorderEnabled"><span class="slider"></span></label>
+        <span>启用外框高亮</span>
+      </div>
+      <div class="color-swatches" id="childBorderSwatches"></div>
+    </div>
+    <div class="form-group checkbox-row" data-page-node-id="HQ5cq3dEpjyA6yWIGbln2v">
+      <label class="switch" data-page-node-id="FXRFAjba18BVetoqFftwSX"><input type="checkbox" id="childEnabled" checked data-page-node-id="EnqO9JPp81mrMbbLk1363H"><span class="slider" data-page-node-id="ZTWkBlivbjouP3jDZx9MLG"></span></label>
+      <span data-page-node-id="Wgcqi4675hA1MlmOJVPWPR">启用该入口</span>
+    </div>
+  </div>
+  <div class="modal-foot" data-page-node-id="3xVEzTzgJlyzZ3mz4c9WCA">
+    <button class="btn btn-ghost" id="childCancelBtn" type="button" data-page-node-id="sp6FnA4H1oIhYSW4z81Ack">取消</button>
+    <button class="btn btn-primary" id="childSaveBtn" type="button" data-page-node-id="zBk0gqsyiDTRbTuSrLq6M2">保存</button>
+  </div>
+</div>
+
+<!-- ========== 修改密码弹窗 ========== -->
+<div class="modal-mask" id="pwdModalMask" hidden data-page-node-id="0JD5SW9FZHaDDCtxrxVcTi"></div>
+<div class="modal" id="pwdModal" role="dialog" aria-modal="true" aria-label="修改密码" hidden data-page-node-id="8oDrJfEO3fDg8ovxheluP3">
+  <div class="modal-head" data-page-node-id="b05ljJugrFHy2bBjLFJvqO">
+    <h3 data-page-node-id="NCBzogoDOiljywdPcm3eh6">修改密码</h3>
+    <button class="icon-btn" id="pwdModalClose" type="button" aria-label="关闭" data-page-node-id="0XJ3lhElO1spwAMSbhaqqb">✕</button>
+  </div>
+  <div class="modal-body" data-page-node-id="hE0BnARLgYvrLJ6ILyGQou">
+    <div class="form-group" data-page-node-id="oQbU6GDRpljq1wXxB7qeG4">
+      <label data-page-node-id="gaZbcKS9fcg5VLK1wndJgJ">原密码</label>
+      <input type="password" id="pwdOld" placeholder="请输入当前密码" data-page-node-id="B0GTDtt9MPxx8nRGXpmzIn">
+    </div>
+    <div class="form-group" data-page-node-id="sSI5CHQGhaCSsz186ligNy">
+      <label data-page-node-id="ckDbe3syDJu4mM6W6xyG1k">新密码</label>
+      <input type="password" id="pwdNew" placeholder="至少6位" data-page-node-id="H7ILageuumyOeiLaAPGKB2">
+    </div>
+    <div class="form-group" data-page-node-id="H2M9yawsCcmknf0siojUP6">
+      <label data-page-node-id="etoOcPmUdQ4X95FyvcDTfe">确认新密码</label>
+      <input type="password" id="pwdNew2" placeholder="再次输入新密码" data-page-node-id="EmOU44QPAsu2r4zw2GLREz">
+    </div>
+  </div>
+  <div class="modal-foot" data-page-node-id="oRXP5xOZhCSflicGpbr0rY">
+    <button class="btn btn-ghost" id="pwdCancelBtn" type="button" data-page-node-id="GRQSuxEpHB8mTQ12svG5Sn">取消</button>
+    <button class="btn btn-primary" id="pwdSaveBtn" type="button" data-page-node-id="A2J3DWVkHgpSId3A9P4wxH">确认修改</button>
+  </div>
+</div>
+
+<div class="load-banner" id="loadBanner" hidden role="alert">
+  <span class="load-banner-text" id="loadBannerText">配置加载失败</span>
+  <button type="button" class="load-banner-btn" id="loadBannerRetry">重试</button>
+  <button type="button" class="load-banner-close" id="loadBannerClose" aria-label="关闭">×</button>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite" data-page-node-id="jpOq2uxHRZDNMFXX3MUhor"></div>
+
+<script src="config.js?v=20261231-0057&sharecode=H7BVXMXJRP"></script>
+<script>(function(){try{var K="guoguo-nav-config-v3";if(!localStorage.getItem(K)||localStorage.getItem("gg_cloud_ver")!=="3ae9f37f85"){localStorage.setItem(K,JSON.stringify(window.LOCAL_CONFIG||{}));localStorage.setItem("gg_cloud_ver","3ae9f37f85");}}catch(e){}})();</script>
+<script src="app.js?v=20261231-0057&sharecode=H7BVXMXJRP"></script>
+<script src="edit.js?v=20261231-0057&sharecode=H7BVXMXJRP"></script>
+</body>
+</html>
