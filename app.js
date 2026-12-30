@@ -2092,11 +2092,10 @@
   }
   function ghRequest(path, method, body, token, tries) {
     tries = tries || 2;
-    var opts = { method: method, headers: {
+    var opts = { method: method, cache: 'no-store', headers: {
       'Authorization': 'Bearer ' + token,
       'Accept': 'application/vnd.github+json',
-      'X-GitHub-Api-Version': '2022-11-28',
-      'Cache-Control': 'no-cache'
+      'X-GitHub-Api-Version': '2022-11-28'
     } };
     if (body !== undefined) { opts.body = JSON.stringify(body); opts.headers['Content-Type'] = 'application/json'; }
     return fetch(GH_API_BASE + path, opts).then(function (res) {
